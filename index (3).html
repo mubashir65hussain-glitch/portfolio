@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mubashir Hussain — AI Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@200;300;400;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E50914;
+  --bg: #040406;
+  --card: rgba(255,255,255,0.025);
+  --border: rgba(255,255,255,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:#fff;font-family:'Raleway',sans-serif;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cur{width:10px;height:10px;background:var(--red);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;}
+.cur-ring{width:32px;height:32px;border:1px solid rgba(229,9,20,0.45);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transition:all 0.12s ease;}
+
+/* LOADER */
+.loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity 0.8s,visibility 0.8s;}
+.loader.gone{opacity:0;visibility:hidden;}
+.loader-name{font-family:'Playfair Display',serif;font-size:54px;font-weight:900;letter-spacing:14px;background:linear-gradient(135deg,#fff 20%,var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.loader-sub{font-size:9px;letter-spacing:6px;color:rgba(255,255,255,0.2);text-transform:uppercase;}
+.loader-bar{width:200px;height:1px;background:rgba(255,255,255,0.07);}
+.loader-prog{height:100%;background:var(--red);width:0;animation:prog 1.8s ease forwards;}
+@keyframes prog{to{width:100%;}}
+
+/* CINEMATIC BG */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+
+/* Animated gradient mesh */
+.mesh{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(229,9,20,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(180,0,30,0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 50% 50%, rgba(229,9,20,0.03) 0%, transparent 70%);
+  animation:meshMove 14s ease-in-out infinite alternate;
+}
+@keyframes meshMove{
+  0%{background-position:0% 0%,100% 100%,50% 50%;}
+  100%{background-position:30% 20%,70% 60%,60% 40%;}
+}
+
+/* Moving light beams */
+.beams{position:absolute;inset:0;overflow:hidden;}
+.beam{
+  position:absolute;
+  top:-20%;
+  width:2px;
+  height:140%;
+  background:linear-gradient(to bottom,transparent 0%,rgba(229,9,20,0.12) 40%,rgba(229,9,20,0.06) 60%,transparent 100%);
+  transform-origin:top center;
+  filter:blur(1px);
+}
+.beam:nth-child(1){left:8%;transform:rotate(-12deg);animation:beam1 9s ease-in-out infinite;}
+.beam:nth-child(2){left:22%;width:1px;transform:rotate(6deg);animation:beam2 13s ease-in-out 1s infinite;}
+.beam:nth-child(3){left:40%;width:3px;transform:rotate(-4deg);animation:beam3 11s ease-in-out 2s infinite;filter:blur(2px);}
+.beam:nth-child(4){left:62%;width:1px;transform:rotate(9deg);animation:beam1 15s ease-in-out 0.5s infinite;}
+.beam:nth-child(5){left:78%;transform:rotate(-7deg);animation:beam2 10s ease-in-out 3s infinite;}
+.beam:nth-child(6){left:92%;width:1px;transform:rotate(4deg);animation:beam3 12s ease-in-out 1.5s infinite;}
+@keyframes beam1{0%,100%{opacity:0.2;}30%{opacity:0.8;}60%{opacity:0.4;}}
+@keyframes beam2{0%,100%{opacity:0.1;}40%{opacity:0.7;}70%{opacity:0.3;}}
+@keyframes beam3{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+/* Floating orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(60px);}
+.orb1{width:500px;height:500px;background:rgba(229,9,20,0.07);top:-100px;left:-100px;animation:orb1 16s ease-in-out infinite alternate;}
+.orb2{width:400px;height:400px;background:rgba(180,0,30,0.05);bottom:-80px;right:-80px;animation:orb2 20s ease-in-out infinite alternate;}
+.orb3{width:300px;height:300px;background:rgba(229,9,20,0.04);top:40%;left:40%;transform:translate(-50%,-50%);animation:orb3 10s ease-in-out infinite;}
+@keyframes orb1{from{transform:translate(0,0)scale(1);}to{transform:translate(100px,60px)scale(1.3);}}
+@keyframes orb2{from{transform:translate(0,0)scale(1);}to{transform:translate(-80px,-50px)scale(1.2);}}
+@keyframes orb3{0%,100%{transform:translate(-50%,-50%)scale(1);opacity:0.5;}50%{transform:translate(-50%,-50%)scale(1.4);opacity:1;}}
+
+/* Film grain */
+.grain{
+  position:absolute;inset:-100%;width:300%;height:300%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:0.03;
+  animation:grainAnim 0.12s steps(1) infinite;
+}
+@keyframes grainAnim{
+  0%{transform:translate(0,0);}10%{transform:translate(-3%,-2%);}
+  20%{transform:translate(2%,3%);}30%{transform:translate(-2%,1%);}
+  40%{transform:translate(3%,-3%);}50%{transform:translate(-1%,2%);}
+  60%{transform:translate(2%,-1%);}70%{transform:translate(-3%,3%);}
+  80%{transform:translate(1%,-2%);}90%{transform:translate(-2%,1%);}
+}
+
+/* Scanlines */
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 3px,rgba(0,0,0,0.025) 3px,rgba(0,0,0,0.025) 4px);}
+
+/* Vignette */
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,0.75) 100%);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:22px 60px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(4,4,6,0.88);border-bottom:1px solid rgba(255,255,255,0.04);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;letter-spacing:6px;background:linear-gradient(135deg,#fff 40%,var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.3);text-decoration:none;font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;transition:color 0.3s;}
+.nav-links a:hover{color:rgba(255,255,255,0.85);}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px rgba(229,9,20,0.8);animation:dotPulse 2s infinite;}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 6px rgba(229,9,20,0.5);}50%{box-shadow:0 0 18px rgba(229,9,20,1);}}
+
+section{position:relative;z-index:1;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 40px 80px;position:relative;}
+.hero-line{position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(229,9,20,0.25),transparent);}
+
+.avatar{
+  width:160px;height:160px;border-radius:50%;
+  border:2px solid rgba(229,9,20,0.5);
+  background:rgba(229,9,20,0.04);
+  display:flex;align-items:center;justify-content:center;
+  font-size:52px;
+  margin:0 auto 34px;
+  box-shadow:0 0 40px rgba(229,9,20,0.25),0 0 80px rgba(229,9,20,0.1);
+  opacity:0;animation:fadeUp 0.8s ease 2s forwards;
+  overflow:hidden;
+}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:50%;display:block;}
+.hero-badge{display:inline-block;font-size:8px;font-weight:600;letter-spacing:5px;color:rgba(229,9,20,0.75);text-transform:uppercase;border:1px solid rgba(229,9,20,0.18);padding:7px 22px;border-radius:30px;background:rgba(229,9,20,0.05);margin-bottom:30px;opacity:0;animation:fadeUp 0.8s ease 2.2s forwards;}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,72px);font-weight:900;letter-spacing:8px;line-height:1;margin-bottom:18px;background:linear-gradient(180deg,#ffffff 0%,rgba(255,255,255,0.5) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 50px rgba(229,9,20,0.22));opacity:0;animation:fadeUp 0.8s ease 2.3s forwards;}
+.hero-rule{width:38px;height:1px;background:linear-gradient(90deg,transparent,rgba(229,9,20,0.65),transparent);margin:0 auto 18px;opacity:0;animation:fadeUp 0.8s ease 2.45s forwards;}
+.hero-role{font-size:13px;font-weight:600;letter-spacing:6px;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-bottom:22px;opacity:0;animation:fadeUp 0.8s ease 2.55s forwards;}
+.typing-wrap{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:300;color:rgba(229,9,20,0.7);letter-spacing:2px;min-height:24px;margin-bottom:46px;opacity:0;animation:fadeUp 0.8s ease 2.65s forwards;}
+.tcur{display:inline-block;width:2px;height:16px;background:var(--red);margin-left:3px;vertical-align:middle;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp 0.8s ease 2.85s forwards;}
+
+.btn-r{padding:15px 38px;background:linear-gradient(135deg,#E50914,#aa0710);color:white;text-decoration:none;border:none;border-radius:4px;font-family:'Raleway',sans-serif;font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;display:inline-block;box-shadow:0 8px 28px rgba(229,9,20,0.4);transition:all 0.3s;cursor:pointer;}
+.btn-r:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(229,9,20,0.55);}
+.btn-g{padding:15px 38px;background:transparent;color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.1);border-radius:4px;font-family:'Raleway',sans-serif;font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;text-decoration:none;display:inline-block;transition:all 0.3s;}
+.btn-g:hover{border-color:rgba(255,255,255,0.3);color:white;transform:translateY(-3px);}
+
+.scroll-h{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 0.8s ease 3.3s forwards;}
+.scroll-ln{width:1px;height:54px;background:linear-gradient(to bottom,transparent,rgba(229,9,20,0.45));animation:sln 2s ease-in-out infinite;}
+@keyframes sln{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+.scroll-lb{font-size:7px;letter-spacing:4px;color:rgba(255,255,255,0.12);text-transform:uppercase;}
+
+/* DIVIDER */
+.div{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.04),transparent);margin:0 60px;position:relative;z-index:1;}
+
+/* SEC HEADER */
+.sh{text-align:center;margin-bottom:68px;}
+.sl{display:block;font-size:8px;font-weight:600;letter-spacing:5px;color:rgba(229,9,20,0.5);text-transform:uppercase;margin-bottom:13px;}
+.st{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,52px);font-weight:700;color:rgba(255,255,255,0.88);}
+
+/* ABOUT */
+.about{padding:120px 60px;}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1060px;margin:0 auto;}
+.ac{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:36px;position:relative;overflow:hidden;transition:all 0.4s;}
+.ac::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(229,9,20,0.35),transparent);opacity:0;transition:opacity 0.3s;}
+.ac:hover{border-color:rgba(229,9,20,0.15);transform:translateY(-5px);box-shadow:0 24px 50px rgba(0,0,0,0.4);}
+.ac:hover::before{opacity:1;}
+.ac.w{grid-column:span 2;}
+.ai2{font-size:28px;margin-bottom:16px;}
+.al{font-size:8px;font-weight:600;letter-spacing:4px;color:rgba(229,9,20,0.45);text-transform:uppercase;margin-bottom:7px;}
+.at{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:rgba(255,255,255,0.87);margin-bottom:11px;}
+.ad{font-size:13px;font-weight:300;line-height:1.85;color:rgba(255,255,255,0.35);}
+
+/* SKILLS */
+.skills{padding:120px 60px;background:rgba(255,255,255,0.008);}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1060px;margin:0 auto;}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px 18px;text-align:center;transition:all 0.4s;position:relative;overflow:hidden;}
+.sc::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(229,9,20,0.07) 0%,transparent 65%);opacity:0;transition:opacity 0.3s;}
+.sc:hover{border-color:rgba(229,9,20,0.22);transform:translateY(-6px);box-shadow:0 20px 42px rgba(0,0,0,0.4),0 0 24px rgba(229,9,20,0.08);}
+.sc:hover::after{opacity:1;}
+.si{font-size:32px;margin-bottom:12px;display:block;}
+.sn{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:13px;}
+.sb{height:2px;background:rgba(255,255,255,0.05);border-radius:2px;overflow:hidden;}
+.sf{height:100%;background:linear-gradient(90deg,var(--red),rgba(229,9,20,0.35));width:0;transition:width 1.6s ease;border-radius:2px;}
+
+/* PROJECT */
+.project{padding:120px 60px;}
+.pc{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.4s;}
+.pc:hover{border-color:rgba(229,9,20,0.18);box-shadow:0 30px 60px rgba(0,0,0,0.5),0 0 50px rgba(229,9,20,0.05);}
+.pv{background:linear-gradient(135deg,#070707,#120202);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px;position:relative;overflow:hidden;}
+.pv::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(229,9,20,0.1) 0%,transparent 60%);animation:pulse 7s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:0.5;}50%{opacity:1;}}
+
+/* Beams inside project card */
+.pvb{position:absolute;inset:0;overflow:hidden;}
+.pvb span{position:absolute;top:-10%;width:1px;height:120%;background:linear-gradient(to bottom,transparent,rgba(229,9,20,0.1),transparent);}
+.pvb span:nth-child(1){left:25%;animation:beam1 5s ease-in-out infinite;}
+.pvb span:nth-child(2){left:50%;animation:beam2 7s ease-in-out 1s infinite;}
+.pvb span:nth-child(3){left:75%;animation:beam3 6s ease-in-out 2s infinite;}
+
+.pl{font-family:'Playfair Display',serif;font-size:40px;font-weight:900;letter-spacing:7px;background:linear-gradient(135deg,#fff,rgba(229,9,20,0.9));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:1;text-align:center;filter:drop-shadow(0 0 18px rgba(229,9,20,0.3));}
+.ps{font-size:7px;letter-spacing:4px;color:rgba(255,255,255,0.15);text-align:center;margin-top:8px;position:relative;z-index:1;}
+.pi{padding:52px;}
+.pil{font-size:8px;font-weight:600;letter-spacing:4px;color:rgba(229,9,20,0.45);text-transform:uppercase;margin-bottom:13px;}
+.pit{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:rgba(255,255,255,0.88);margin-bottom:16px;line-height:1.3;}
+.pid{font-size:13px;font-weight:300;line-height:1.85;color:rgba(255,255,255,0.35);margin-bottom:26px;}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px;}
+.badge{font-size:8px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(229,9,20,0.65);border:1px solid rgba(229,9,20,0.15);padding:5px 13px;border-radius:20px;background:rgba(229,9,20,0.04);}
+.pib{display:flex;gap:11px;}
+
+/* JOURNEY */
+.journey{padding:120px 60px;background:rgba(255,255,255,0.008);}
+.tl{max-width:660px;margin:0 auto;position:relative;}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(229,9,20,0.22),transparent);}
+.ti{padding:0 0 46px 40px;position:relative;opacity:0;transform:translateX(-22px);transition:all 0.7s;}
+.ti.vis{opacity:1;transform:translateX(0);}
+.td{position:absolute;left:-5px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 13px rgba(229,9,20,0.6);}
+.tdate{font-size:8px;font-weight:600;letter-spacing:3px;color:rgba(229,9,20,0.4);text-transform:uppercase;margin-bottom:6px;}
+.ttitle{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:rgba(255,255,255,0.83);margin-bottom:7px;}
+.tdesc{font-size:13px;font-weight:300;color:rgba(255,255,255,0.3);line-height:1.75;}
+
+/* CONTACT */
+.contact{padding:120px 60px;}
+.ci{max-width:840px;margin:0 auto;}
+.cc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:38px;}
+.ccard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px;text-align:center;text-decoration:none;display:block;transition:all 0.3s;}
+.ccard:hover{border-color:rgba(229,9,20,0.22);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.35);}
+.cic{font-size:24px;margin-bottom:10px;display:block;}
+.clb{font-size:8px;font-weight:600;letter-spacing:3px;color:rgba(255,255,255,0.18);text-transform:uppercase;margin-bottom:4px;}
+.cvl{font-size:12px;color:rgba(255,255,255,0.55);font-weight:300;}
+.cf{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:46px;}
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.cg{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;}
+.clabel{font-size:8px;font-weight:600;letter-spacing:3px;color:rgba(255,255,255,0.16);text-transform:uppercase;}
+.cinp,.ctxt{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:13px 16px;color:rgba(255,255,255,0.75);font-family:'Raleway',sans-serif;font-size:14px;font-weight:300;outline:none;transition:all 0.3s;width:100%;}
+.cinp:focus,.ctxt:focus{border-color:rgba(229,9,20,0.32);box-shadow:0 0 0 3px rgba(229,9,20,0.05);}
+.ctxt{height:108px;resize:none;}
+
+/* FOOTER */
+footer{padding:34px 60px;border-top:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;}
+.fl{font-family:'Playfair Display',serif;font-size:16px;letter-spacing:5px;color:rgba(255,255,255,0.18);}
+.fc{font-size:9px;letter-spacing:2px;color:rgba(255,255,255,0.1);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(26px);transition:all 0.8s ease;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  nav{padding:18px 20px;}
+  .nav-links{display:none;}
+  .hero{padding:100px 20px 70px;}
+  .about,.skills,.project,.journey,.contact{padding:80px 20px;}
+  .div{margin:0 20px;}
+  .ag{grid-template-columns:1fr;}
+  .ac.w{grid-column:span 1;}
+  .sg{grid-template-columns:repeat(2,1fr);}
+  .pc{grid-template-columns:1fr;}
+  .cc{grid-template-columns:1fr;}
+  .crow{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:10px;text-align:center;padding:26px 20px;}
+  .cf{padding:26px 18px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="ring"></div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-name">MH</div>
+  <div class="loader-sub">AI Developer · Lahore, Pakistan</div>
+  <div class="loader-bar"><div class="loader-prog"></div></div>
+</div>
+
+<!-- CINEMATIC BG -->
+<div class="bg">
+  <div class="mesh"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="beams">
+    <div class="beam"></div>
+    <div class="beam"></div>
+    <div class="beam"></div>
+    <div class="beam"></div>
+    <div class="beam"></div>
+    <div class="beam"></div>
+  </div>
+  <div class="grain"></div>
+  <div class="scan"></div>
+  <div class="vig"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MH</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#project">Project</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-dot"></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-line"></div>
+  <div class="avatar"><img src="https://i.postimg.cc/LsQyX55H/IMG-1356.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+  <div class="hero-badge">Available for Freelance Work</div>
+  <h1 class="hero-name">MUBASHIR HUSSAIN</h1>
+  <div class="hero-rule"></div>
+  <p class="hero-role">AI Developer · Streamlit Creator · Future ML Engineer</p>
+  <div class="typing-wrap"><span id="typer"></span><span class="tcur"></span></div>
+  <div class="hero-btns">
+    <a href="#project" class="btn-r">View Projects</a>
+    <a href="#contact" class="btn-g">Contact Me</a>
+  </div>
+  <div class="scroll-h">
+    <div class="scroll-ln"></div>
+    <span class="scroll-lb">Scroll</span>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="sh reveal"><span class="sl">Who I Am</span><h2 class="st">About Me</h2></div>
+  <div class="ag">
+    <div class="ac reveal"><div class="ai2">🎓</div><div class="al">Education</div><div class="at">UMT Lahore</div><p class="ad">Bachelor of Science in Computer Science at the University of Management and Technology. 6th semester — building real AI projects alongside my studies.</p></div>
+    <div class="ac reveal"><div class="ai2">🤖</div><div class="al">Passion</div><div class="at">Artificial Intelligence</div><p class="ad">Deeply curious about how AI can solve real problems. From mood detection to recommendation systems — I love building things that actually work in the real world.</p></div>
+    <div class="ac w reveal"><div class="ai2">🚀</div><div class="al">Philosophy</div><div class="at">Build. Break. Learn. Repeat.</div><p class="ad">I believe the best way to learn is by building real projects and improving every single day. In just 3 days I went from knowing nothing about deployment to having a live AI product on the internet — accessible to anyone in the world. That's the power of curiosity and consistency. Currently exploring Python, Streamlit, AI, NLP, and Web Development — always learning, always building.</p></div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="sh reveal"><span class="sl">What I Know</span><h2 class="st">Skills</h2></div>
+  <div class="sg">
+    <div class="sc reveal"><span class="si">🐍</span><div class="sn">Python</div><div class="sb"><div class="sf" data-w="85"></div></div></div>
+    <div class="sc reveal"><span class="si">⚡</span><div class="sn">Streamlit</div><div class="sb"><div class="sf" data-w="80"></div></div></div>
+    <div class="sc reveal"><span class="si">🤖</span><div class="sn">AI / NLP</div><div class="sb"><div class="sf" data-w="70"></div></div></div>
+    <div class="sc reveal"><span class="si">🌐</span><div class="sn">HTML / CSS</div><div class="sb"><div class="sf" data-w="75"></div></div></div>
+    <div class="sc reveal"><span class="si">📊</span><div class="sn">Pandas</div><div class="sb"><div class="sf" data-w="72"></div></div></div>
+    <div class="sc reveal"><span class="si">🔗</span><div class="sn">API Integration</div><div class="sb"><div class="sf" data-w="78"></div></div></div>
+    <div class="sc reveal"><span class="si">📦</span><div class="sn">GitHub</div><div class="sb"><div class="sf" data-w="70"></div></div></div>
+    <div class="sc reveal"><span class="si">🎨</span><div class="sn">UI / UX</div><div class="sb"><div class="sf" data-w="68"></div></div></div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- PROJECT -->
+<section class="project" id="project">
+  <div class="sh reveal"><span class="sl">What I Built</span><h2 class="st">Featured Project</h2></div>
+  <div class="pc reveal">
+    <div class="pv">
+      <div class="pvb"><span></span><span></span><span></span></div>
+      <div class="pl">CINEMATCH</div>
+      <div class="ps">AI POWERED MOVIE DISCOVERY</div>
+    </div>
+    <div class="pi">
+      <div class="pil">Live Project · May 2026</div>
+      <h3 class="pit">Mood-Based AI Movie Recommendation System</h3>
+      <p class="pid">An AI-powered system that recommends 100 movies based on your emotion. Type how you feel — the AI detects your mood using NLP and instantly shows movies with posters and trailers.</p>
+      <div class="badges">
+        <span class="badge">Python</span>
+        <span class="badge">Streamlit</span>
+        <span class="badge">NLP</span>
+        <span class="badge">TMDB API</span>
+        <span class="badge">Pandas</span>
+        <span class="badge">Google Drive</span>
+      </div>
+      <div class="pib">
+        <a href="https://mubashir-cinematch.streamlit.app/" target="_blank" class="btn-r">Live Demo</a>
+        <a href="https://github.com/mubashir65hussain-glitch/CineMatchAI" target="_blank" class="btn-g">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- JOURNEY -->
+<section class="journey" id="journey">
+  <div class="sh reveal"><span class="sl">My Story</span><h2 class="st">Journey</h2></div>
+  <div class="tl">
+    <div class="ti"><div class="td"></div><div class="tdate">2023</div><div class="ttitle">Started CS at UMT Lahore</div><p class="tdesc">Began my journey into technology, programming, and software development at the University of Management and Technology, Lahore.</p></div>
+    <div class="ti"><div class="td"></div><div class="tdate">2024</div><div class="ttitle">Discovered Python & AI</div><p class="tdesc">Fell in love with Python and started exploring Artificial Intelligence — learning how machines can understand human language and emotion.</p></div>
+    <div class="ti"><div class="td"></div><div class="tdate">2025</div><div class="ttitle">Started Building Real Projects</div><p class="tdesc">Moved from tutorials to real projects. Started building web applications and learning how to turn ideas into actual working software.</p></div>
+    <div class="ti"><div class="td"></div><div class="tdate">May 2026</div><div class="ttitle">Launched CineMatch AI 🚀</div><p class="tdesc">Built and deployed CineMatch AI — a live mood-based movie recommendation system — in just 3 days. Now accessible to anyone in the world.</p></div>
+    <div class="ti"><div class="td"></div><div class="tdate">Future</div><div class="ttitle">Building More AI Products</div><p class="tdesc">Continuing to learn, build, and grow. Working towards becoming a full AI Engineer and creating products that make a real difference.</p></div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="sh reveal"><span class="sl">Get In Touch</span><h2 class="st">Contact</h2></div>
+  <div class="ci">
+    <div class="cc reveal">
+      <a href="mailto:mubi777hussain@gmail.com" class="ccard"><span class="cic">📧</span><div class="clb">Email</div><div class="cvl">mubi777hussain@gmail.com</div></a>
+      <a href="https://www.linkedin.com/in/mubashir-hussain-760b41367" target="_blank" class="ccard"><span class="cic">💼</span><div class="clb">LinkedIn</div><div class="cvl">Mubashir Hussain</div></a>
+      <a href="https://github.com/mubashir65hussain-glitch" target="_blank" class="ccard"><span class="cic">🐙</span><div class="clb">GitHub</div><div class="cvl">mubashir65hussain-glitch</div></a>
+    </div>
+    <div class="cf reveal">
+      <form action="https://formsubmit.co/mubi777hussain@gmail.com" method="POST">
+        <input type="hidden" name="_cc" value="mubashir65hussain@gmail.com">
+        <input type="hidden" name="_subject" value="🚀 New Client Message from Portfolio!">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://mubashir-cinematch.streamlit.app/">
+        <div class="crow">
+          <div class="cg"><label class="clabel">Your Name</label><input type="text" name="name" class="cinp" placeholder="John Doe" required></div>
+          <div class="cg"><label class="clabel">Your Email</label><input type="email" name="email" class="cinp" placeholder="john@example.com" required></div>
+        </div>
+        <div class="cg"><label class="clabel">Message</label><textarea name="message" class="ctxt" placeholder="Tell me about your project..." required></textarea></div>
+        <button type="submit" class="btn-r" style="width:100%;cursor:pointer;">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">MUBASHIR HUSSAIN</div>
+  <div class="fc">© 2026 · AI Developer · Lahore, Pakistan</div>
+</footer>
+
+<script>
+// LOADER
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('gone'),2000));
+
+// CURSOR
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=(mx-5)+'px';cur.style.top=(my-5)+'px';
+});
+(function loop(){rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;ring.style.left=(rx-16)+'px';ring.style.top=(ry-16)+'px';requestAnimationFrame(loop);})();
+
+// TYPING
+const phrases=['Building AI that understands emotions...','Python · Streamlit · NLP · TMDB API','Turning ideas into live products...','CineMatch AI — Live on the internet! 🔥'];
+let pi=0,ci=0,del=false;
+const el=document.getElementById('typer');
+function type(){
+  const p=phrases[pi];
+  if(!del){el.textContent=p.slice(0,++ci);if(ci===p.length){del=true;setTimeout(type,2200);return;}}
+  else{el.textContent=p.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length;}}
+  setTimeout(type,del?36:72);
+}
+setTimeout(type,3200);
+
+// REVEAL
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*80);});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+// TIMELINE
+const tlo=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*160);});},{threshold:0.1});
+document.querySelectorAll('.ti').forEach(t=>tlo.observe(t));
+
+// SKILL BARS
+const sbo=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.style.width=e.target.dataset.w+'%';});},{threshold:0.1});
+document.querySelectorAll('.sf').forEach(s=>sbo.observe(s));
+</script>
+</body>
+</html>

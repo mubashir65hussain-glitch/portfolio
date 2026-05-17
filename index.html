@@ -404,18 +404,18 @@ footer{padding:34px 60px;border-top:1px solid rgba(255,255,255,0.04);display:fle
       <a href="https://github.com/mubashir65hussain-glitch" target="_blank" class="ccard"><span class="cic">🐙</span><div class="clb">GitHub</div><div class="cvl">mubashir65hussain-glitch</div></a>
     </div>
     <div class="cf reveal">
-      <form action="https://formsubmit.co/mubi777hussain@gmail.com" method="POST">
-        <input type="hidden" name="_cc" value="mubashir65hussain@gmail.com">
-        <input type="hidden" name="_subject" value="🚀 New Client Message from Portfolio!">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://mubashir-cinematch.streamlit.app/">
+      <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+        <input type="hidden" name="access_key" value="47ae854c-ee61-4226-92d7-9ed8c1961022">
+        <input type="hidden" name="subject" value="🚀 New Client Message from Portfolio!">
+        <input type="hidden" name="from_name" value="Portfolio Contact Form">
+        <input type="hidden" name="redirect" value="false">
         <div class="crow">
           <div class="cg"><label class="clabel">Your Name</label><input type="text" name="name" class="cinp" placeholder="John Doe" required></div>
           <div class="cg"><label class="clabel">Your Email</label><input type="email" name="email" class="cinp" placeholder="john@example.com" required></div>
         </div>
         <div class="cg"><label class="clabel">Message</label><textarea name="message" class="ctxt" placeholder="Tell me about your project..." required></textarea></div>
-        <button type="submit" class="btn-r" style="width:100%;cursor:pointer;">Send Message</button>
+        <button type="submit" class="btn-r" style="width:100%;cursor:pointer;" id="submitBtn">Send Message</button>
+        <div id="formMsg" style="margin-top:16px;font-size:12px;text-align:center;display:none;"></div>
       </form>
     </div>
   </div>
@@ -429,6 +429,36 @@ footer{padding:34px 60px;border-top:1px solid rgba(255,255,255,0.04);display:fle
 <script>
 // LOADER
 window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('gone'),2000));
+
+// CONTACT FORM
+document.getElementById('contactForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const msg = document.getElementById('formMsg');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  const formData = new FormData(this);
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {method:'POST', body: formData});
+    const data = await res.json();
+    if(data.success){
+      msg.style.display = 'block';
+      msg.style.color = 'rgba(229,9,20,0.8)';
+      msg.textContent = '✅ Message sent! I will get back to you soon!';
+      this.reset();
+    } else {
+      msg.style.display = 'block';
+      msg.style.color = 'rgba(255,100,100,0.8)';
+      msg.textContent = '❌ Something went wrong. Please try again!';
+    }
+  } catch(err){
+    msg.style.display = 'block';
+    msg.style.color = 'rgba(255,100,100,0.8)';
+    msg.textContent = '❌ Connection error. Please try again!';
+  }
+  btn.textContent = 'Send Message';
+  btn.disabled = false;
+});
 
 // CURSOR
 const cur=document.getElementById('cur'),ring=document.getElementById('ring');
